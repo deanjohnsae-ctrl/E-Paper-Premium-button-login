@@ -533,7 +533,6 @@ body[data-edition="pv"] .lw__or { font-family: var(--kannada); text-transform: n
 .lw__sub {
   display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
   font-family: var(--sans); font-size: .88rem; color: #475467;
-  background: #fffbef; border: 1px solid #f6ebc8; border-radius: 10px; padding: 10px 12px;
 }
 body[data-edition="pv"] .lw__sub { font-family: var(--kannada); }
 .lw__sub-btn::after { content: none; animation: none; }
