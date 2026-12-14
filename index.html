@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>e-Paper · Deccan Herald &amp; Prajavani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Roboto+Slab:wght@300;400;500;700&family=Noto+Serif+Kannada:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=28" />
+</head>
+<body data-edition="dh">
+
+<!-- =================================================================
+     TOP BAR  (white chrome — identical to the real e-paper)
+================================================================== -->
+<header class="appbar">
+  <div class="appbar__brand">
+    <!-- real masthead logo (includes monitor icon, wordmark and E-PAPER label) -->
+    <img class="appbar__logo-img" id="app-logo-img" src="assets/dh-logo.svg" alt="Deccan Herald e-Paper" />
+  </div>
+
+  <div class="appbar__right">
+    <!-- Subscribe = the premium button (gradient) -->
+    <button class="subscribe" id="btn-subscribe">Subscribe</button>
+
+    <!-- device / login / menu icons -->
+    <button class="iconbtn" id="btn-device" title="Mobile app" aria-label="Mobile app">
+      <svg viewBox="0 0 24 24" width="20" height="20"><rect x="7" y="2.5" width="10" height="19" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="iconbtn" id="btn-login" title="Login" aria-label="Login">
+      <svg viewBox="0 0 40 32" width="22" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M0 14H11.3231L6.8923 9.68L8.61539 8L16 15.2L8.61539 22.4L6.8923 20.72L11.3231 16.4H0V14Z"/>
+        <path d="M24 0C26.2133 0 28.294 0.419375 30.2407 1.25937C32.1872 2.09936 33.8803 3.23976 35.3203 4.67968C36.7602 6.11962 37.9007 7.81283 38.7407 9.75938C39.5807 11.706 40 13.7867 40 16C40 18.2133 39.5807 20.2939 38.7407 22.2406C37.9007 24.1872 36.7602 25.8803 35.3203 27.3203C33.8803 28.7602 32.1872 29.9006 30.2407 30.7406C28.294 31.5806 26.2133 32 24 32C21.7868 32 19.7061 31.5806 17.7594 30.7406C15.8129 29.9006 14.1196 28.7602 12.6797 27.3203C11.8501 26.4907 11.1242 25.5742 10.4938 24.5766L12.8391 22.2734C13.2206 22.9438 13.6592 23.5733 14.1594 24.1594C15.5194 23.1194 17.0404 22.3 18.7204 21.7C20.4002 21.1 22.1602 20.8 24 20.8C25.8399 20.8 27.5999 21.1 29.2797 21.7C30.9597 22.3 32.4807 23.1194 33.8407 24.1594C34.7736 23.0664 35.5005 21.8269 36.0203 20.4406C36.5403 19.0539 36.8 17.5733 36.8 16C36.8 12.4533 35.5527 9.43395 33.0594 6.94062C30.5661 4.4473 27.5468 3.2 24 3.2C20.4533 3.2 17.434 4.4473 14.9407 6.94062C14.3824 7.49886 13.888 8.08427 13.4547 8.69531L11.1532 6.45157C11.6178 5.82362 12.1265 5.23286 12.6797 4.67968C14.1196 3.23976 15.8129 2.09936 17.7594 1.25937C19.7061 0.419375 21.7868 0 24 0ZM24 24C22.5868 24 21.2533 24.207 20 24.6203C18.7468 25.0336 17.5994 25.6267 16.5594 26.4C17.5994 27.1733 18.7468 27.7664 20 28.1797C21.2533 28.593 22.5868 28.8 24 28.8C25.4133 28.8 26.7467 28.593 28 28.1797C29.2533 27.7664 30.4007 27.1733 31.4407 26.4C30.4007 25.6267 29.2533 25.0336 28 24.6203C26.7467 24.207 25.4133 24 24 24ZM24 6.4C25.5733 6.4 26.8997 6.94032 27.9797 8.02032C29.0597 9.10032 29.6 10.4267 29.6 12C29.6 13.5733 29.0597 14.8997 27.9797 15.9797C26.8997 17.0597 25.5733 17.6 24 17.6C22.4268 17.6 21.1004 17.0597 20.0204 15.9797C18.9404 14.8997 18.4 13.5733 18.4 12C18.4 10.4267 18.9404 9.10032 20.0204 8.02032C21.1004 6.94032 22.4268 6.4 24 6.4ZM24 9.6C23.3068 9.6 22.733 9.82635 22.2797 10.2797C21.8264 10.733 21.6 11.3067 21.6 12C21.6 12.6933 21.8264 13.267 22.2797 13.7203C22.733 14.1736 23.3068 14.4 24 14.4C24.6933 14.4 25.2671 14.1736 25.7204 13.7203C26.1736 13.267 26.4 12.6933 26.4 12C26.4 11.3067 26.1736 10.733 25.7204 10.2797C25.2671 9.82635 24.6933 9.6 24 9.6Z"/>
+      </svg>
+    </button>
+    <button class="iconbtn" id="btn-menu" title="Menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></g></svg>
+    </button>
+  </div>
+</header>
+
+<!-- =================================================================
+     STAGE — the newspaper page with grey edge arrows
+================================================================== -->
+<main class="viewer" id="viewer">
+  <button class="pager pager--prev" id="btn-prev" aria-label="Previous page">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="viewer__scroll" id="stage">
+    <div class="page-wrap" id="page-wrap">
+
+      <!-- ===================== PAGE 1 · FRONT PAGE ===================== -->
+      <article class="np np--cover" data-page="1" data-title="Front Page" data-title-pv="ಮುಖಪುಟ">
+
+        <!-- top dateline strip -->
+        <div class="np-strip">
+          <span class="np-strip__l">
+            <b data-dh="Bengaluru" data-pv="ಬೆಂಗಳೂರು">Bengaluru</b>
+            <span data-dh="Monday, December 14, 2026" data-pv="ಸೋಮವಾರ, ಡಿಸೆಂಬರ್ 14, 2026">Monday, December 14, 2026</span>
+            <span data-dh="Pages 16" data-pv="ಪುಟಗಳು 16">Pages 16</span>
+            <span>Vol 79 · No 344</span><span>₹7</span>
+          </span>
+          <span class="np-strip__r">
+            <span class="np-strip__url" id="np-url">www.deccanherald.com</span>
+            <span data-dh="Follow us" data-pv="ಹಿಂಬಾಲಿಸಿ">Follow us</span> ◉ ✕ ▶ ◎
+          </span>
+        </div>
+
+        <!-- ===== DH masthead flag ===== -->
+        <div class="flag flag--dh" data-flag="dh">
+          <div class="flag__id">
+            <div class="flag__mono">DH</div>
+            <div class="flag__name">DECCAN HERALD</div>
+            <div class="flag__tag">The Power of Good</div>
+          </div>
+          <div class="flag__lead">
+            <h1 class="flag__hl">Sri Lanka overpower India in Vizag</h1>
+            <p class="flag__sub">Ro-Ko tons in vain as Pavan, Kusal dominate <em>Page 15</em></p>
+            <div class="flag__photo" aria-hidden="true"><span class="flag__bat"></span></div>
+          </div>
+          <aside class="flag__rail">
+            <div class="teaser teaser--red">
+              <span class="teaser__kick">Business</span>
+              <p>SpiceJet needs more than fresh capital</p>
+              <span class="teaser__pg">P.13</span>
+            </div>
+            <div class="teaser">
+              <span class="teaser__kick teaser__kick--blue">Metro</span>
+              <p>NDA eyeing 180–200 seats in 2028 Assembly polls: HDK</p>
+              <span class="teaser__pg">P.3</span>
+            </div>
+            <div class="teaser teaser--line">
+              <span class="teaser__kick teaser__kick--red">Nation</span>
+              <p>Govt proposes JJ Act overhaul <b class="teaser__pg2">P.7</b></p>
+            </div>
+            <div class="teaser teaser--line">
+              <span class="teaser__kick teaser__kick--red">World</span>
+              <p>Rishi Sunak hints at 2029 re-election bid <b class="teaser__pg2 hl">P.11</b></p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ===== PV masthead flag (shown only for Prajavani) ===== -->
+        <div class="flag flag--pv" data-flag="pv" hidden>
+          <div class="flag__pv-side">ವಿಶಾಖಪಟ್ಟಣದಲ್ಲಿ ನಡೆದ ಭಾರತ–ಶ್ರೀಲಂಕಾ ಕ್ರಿಕೆಟ್ ಪಂದ್ಯಕ್ಕೆ ಆಗಮಿಸಿದ ಅಭಿಮಾನಿಯೊಬ್ಬರು.</div>
+          <div class="flag__pv-name">ಪ್ರಜಾ<span class="flag__pv-bull">☗</span>ವಾಣಿ</div>
+          <div class="flag__pv-side flag__pv-side--r">ಮೈಸೂರು ಶ್ವಾನ ಕ್ಲಬ್ ಆಯೋಜಿಸಿದ ಪ್ರದರ್ಶನದಲ್ಲಿ ಶ್ವಾನ ಪಾಲಕ.</div>
+          <div class="flag__pv-tag">ಅತ್ಯಂತ ವಿಶ್ವಾಸಾರ್ಹ ಕನ್ನಡ ದಿನ ಪತ್ರಿಕೆ</div>
+        </div>
+
+        <!-- lower front-page stories -->
+        <div class="np-rule"></div>
+        <div class="np-grid np-grid--cover">
+          <div class="np-lead">
+            <h2 class="np-hl" data-dh="Canada to eliminate import duties on 98% of Indian goods"
+                data-pv="ಭಾರತದ ಶೇ 98ರಷ್ಟು ಸರಕುಗಳ ಆಮದು ಸುಂಕ ರದ್ದು ಮಾಡಲಿದೆ ಕೆನಡಾ">
+              Canada to eliminate import duties on 98% of Indian goods</h2>
+            <p class="np-deck"><b data-dh="TRADE PACT:" data-pv="ವ್ಯಾಪಾರ ಒಪ್ಪಂದ:">TRADE PACT:</b>
+              <span data-dh="Both nations conclude talks; Ottawa to facilitate $100 bn FDI in India"
+                    data-pv="ಮಾತುಕತೆ ಪೂರ್ಣ; ಭಾರತದಲ್ಲಿ 100 ಬಿಲಿಯನ್ ಡಾಲರ್ ಹೂಡಿಕೆಗೆ ಒಟ್ಟಾವಾ ನೆರವು">
+                Both nations conclude talks; Ottawa to facilitate $100 bn FDI in India</span></p>
+            <p class="np-byline" data-dh="GYANENDRA KESHRI · NEW DELHI, DHNS" data-pv="ಜ್ಞಾನೇಂದ್ರ ಕೇಶ್ರಿ · ಹೊಸದಿಲ್ಲಿ, ಪಿವಿ">GYANENDRA KESHRI · NEW DELHI, DHNS</p>
+            <div class="np-cols np-cols--2">
+              <p>India and Canada have announced the conclusion of negotiations for a comprehensive trade pact, officials said, in a move expected to reset ties after a prolonged chill.</p>
+              <p>Under the agreement, Ottawa will remove tariffs on the vast majority of Indian exports in phases, while facilitating long-term investment commitments.</p>
+              <p>Negotiators said the final text would be initialled within weeks, with sectoral annexes covering agriculture, pharma and clean energy to follow.</p>
+            </div>
+          </div>
+          <div class="np-mid">
+            <h2 class="np-hl np-hl--c" data-dh="17% of B'luru police posts vacant: Study"
+                data-pv="ಬೆಂಗಳೂರು ಪೊಲೀಸ್ ಹುದ್ದೆಗಳಲ್ಲಿ ಶೇ 17 ಖಾಲಿ: ಅಧ್ಯಯನ">17% of B'luru police posts vacant: Study</h2>
+            <div class="np-box np-box--data">
+              <div class="np-box__big"><span>Resource gap</span><strong>1,918</strong>
+                <em data-dh="posts in law and order were vacant in 11 divisions" data-pv="11 ವಿಭಾಗಗಳಲ್ಲಿ ಕಾನೂನು ಸುವ್ಯವಸ್ಥೆ ಹುದ್ದೆ ಖಾಲಿ">posts in law and order were vacant in 11 divisions</em>
+              </div>
+              <ul class="np-bars">
+                <li><span>Central</span><i style="width:92%"></i><b>21.3%</b></li>
+                <li><span>West</span><i style="width:88%"></i><b>20.7%</b></li>
+                <li><span>Northeast</span><i style="width:78%"></i><b>18.1%</b></li>
+              </ul>
+            </div>
+            <p class="np-cols np-cols--2 np-mid__body"><span>One in every six posts — around 17% — in Bengaluru's 11 police divisions remained vacant at the beginning of this year, according to the India Justice Report findings shared exclusively with DH.</span></p>
+          </div>
+          <div class="np-side">
+            <h2 class="np-hl np-hl--r" data-dh="BCCI cracks the whip on players, support staff"
+                data-pv="ಆಟಗಾರರು, ಸಿಬ್ಬಂದಿ ವಿರುದ್ಧ ಬಿಸಿಸಿಐ ಕ್ರಮ">BCCI cracks the whip on players, support staff</h2>
+            <p class="np-byline" data-dh="BENGALURU, DHNS/PTI" data-pv="ಬೆಂಗಳೂರು, ಪಿವಿ/ಪಿಟಿಐ">BENGALURU, DHNS/PTI</p>
+            <p>India head coach's fiery press conference in Christchurch this month was condemned, and on Sunday the Board issued a 15-point advisory to players and support staff on media activity.</p>
+            <div class="np-face" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== PAGE 2 · STATE/CITY ===================== -->
+      <article class="np" data-page="2" data-title="State" data-title-pv="ರಾಜ್ಯ" hidden>
+        <div class="np-strip np-strip--inner">
+          <span class="np-strip__l"><b data-dh="STATE" data-pv="ರಾಜ್ಯ">STATE</b>
+            <span data-dh="Monday, December 14, 2026" data-pv="ಸೋಮವಾರ, ಡಿಸೆಂಬರ್ 14, 2026">Monday, December 14, 2026</span></span>
+          <span class="np-strip__r" data-dh="DECCAN HERALD · 03" data-pv="ಪ್ರಜಾವಾಣಿ · 03">DECCAN HERALD · 03</span>
+        </div>
+        <div class="np-rule np-rule--thick"></div>
+        <div class="np-grid np-grid--city">
+          <div class="np-lead">
+            <span class="np-eyebrow" data-dh="ENVIRONMENT" data-pv="ಪರಿಸರ">ENVIRONMENT</span>
+            <h2 class="np-hl" data-dh="Lake revival project adds three new wetlands"
+                data-pv="ಕೆರೆ ಪುನರುಜ್ಜೀವನ: ಮೂರು ಹೊಸ ಜೌಗು ಪ್ರದೇಶ">Lake revival project adds three new wetlands</h2>
+            <p class="np-byline" data-dh="DHNS, Mysuru" data-pv="ಪಿವಿ ವಾರ್ತೆ, ಮೈಸೂರು">DHNS, Mysuru</p>
+            <div class="np-cols np-cols--2">
+              <p>Civic engineers have begun fencing and desilting three tanks on the city's eastern edge as part of a phased revival that aims to recharge groundwater before the next summer.</p>
+              <p>Residents' associations have been asked to adopt stretches of the bund for upkeep, with saplings to be planted along the walking path by month-end.</p>
+              <p>The corporation said treated water from a nearby plant would feed the tanks through the dry months to keep levels stable.</p>
+              <p>A bird census is planned once the wetlands stabilise, with volunteers from two colleges signing up over the weekend.</p>
+            </div>
+          </div>
+          <div class="np-side np-side--city">
+            <figure class="np-figure">
+              <div class="np-photo np-photo--green" aria-hidden="true"><span class="np-photo__water"></span></div>
+              <figcaption data-dh="Volunteers clear the bund at Lingambudhi on Sunday. — DH Photo"
+                          data-pv="ಲಿಂಗಾಂಬುಧಿ ಕೆರೆ ಬಳಿ ಸ್ವಯಂಸೇವಕರು. — ಪಿವಿ ಚಿತ್ರ">Volunteers clear the bund at Lingambudhi on Sunday. — DH Photo</figcaption>
+            </figure>
+            <div class="np-box">
+              <h3 class="np-sub" data-dh="In brief" data-pv="ಸಂಕ್ಷಿಪ್ತ">In brief</h3>
+              <ul class="np-list">
+                <li data-dh="New bus bays open at suburban depot" data-pv="ಉಪನಗರ ಡಿಪೋದಲ್ಲಿ ಹೊಸ ಬಸ್ ಬೇ">New bus bays open at suburban depot</li>
+                <li data-dh="Zoo extends winter visiting hours" data-pv="ಮೃಗಾಲಯ ಚಳಿಗಾಲದ ವೇಳೆ ವಿಸ್ತರಣೆ">Zoo extends winter visiting hours</li>
+                <li data-dh="Night market pilot gets nod" data-pv="ರಾತ್ರಿ ಮಾರುಕಟ್ಟೆ ಪ್ರಾಯೋಗಿಕಕ್ಕೆ ಒಪ್ಪಿಗೆ">Night market pilot gets nod</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== PAGE 3 · SPORT ===================== -->
+      <article class="np" data-page="3" data-title="Sport" data-title-pv="ಕ್ರೀಡೆ" hidden>
+        <div class="np-strip np-strip--inner">
+          <span class="np-strip__l"><b data-dh="SPORT" data-pv="ಕ್ರೀಡೆ">SPORT</b>
+            <span data-dh="Monday, December 14, 2026" data-pv="ಸೋಮವಾರ, ಡಿಸೆಂಬರ್ 14, 2026">Monday, December 14, 2026</span></span>
+          <span class="np-strip__r" data-dh="DECCAN HERALD · 15" data-pv="ಪ್ರಜಾವಾಣಿ · 15">DECCAN HERALD · 15</span>
+        </div>
+        <div class="np-rule np-rule--thick"></div>
+        <div class="np-grid np-grid--sport">
+          <figure class="np-figure">
+            <div class="np-photo np-photo--turf" aria-hidden="true"><span class="np-photo__field"></span></div>
+            <figcaption data-dh="State openers put on 180 before lunch on day two. — DH Photo"
+                        data-pv="ಎರಡನೇ ದಿನ ಊಟಕ್ಕೆ ಮುನ್ನ 180 ರನ್. — ಪಿವಿ ಚಿತ್ರ">State openers put on 180 before lunch on day two. — DH Photo</figcaption>
+          </figure>
+          <div class="np-lead">
+            <span class="np-eyebrow" data-dh="RANJI TROPHY" data-pv="ರಣಜಿ ಟ್ರೋಫಿ">RANJI TROPHY</span>
+            <h2 class="np-hl" data-dh="Openers grind out 180 as State seize day two"
+                data-pv="180 ರನ್ ಜೊತೆಯಾಟ: ಎರಡನೇ ದಿನ ರಾಜ್ಯ ಮೇಲುಗೈ">Openers grind out 180 as State seize day two</h2>
+            <p class="np-byline" data-dh="DHNS, Mysuru" data-pv="ಪಿವಿ ವಾರ್ತೆ, ಮೈಸೂರು">DHNS, Mysuru</p>
+            <div class="np-cols np-cols--2">
+              <p>A patient opening stand set the tone as the home side batted through the morning session without loss, frustrating a visiting attack that had bowled them out cheaply a week ago.</p>
+              <p>The captain said the plan was simply to "bat long and let the scoreboard do the work," crediting a reworked practice routine for the improved tempo.</p>
+            </div>
+            <div class="np-box np-box--score">
+              <h3 class="np-sub" data-dh="At stumps · Day 2" data-pv="ದಿನದ ಅಂತ್ಯಕ್ಕೆ · ದಿನ 2">At stumps · Day 2</h3>
+              <table class="np-score">
+                <tr><td data-dh="State" data-pv="ರಾಜ್ಯ">State</td><td><strong>316/4</strong></td></tr>
+                <tr><td data-dh="Visitors (1st)" data-pv="ಅತಿಥಿ (1ನೇ)">Visitors (1st)</td><td>248</td></tr>
+                <tr><td data-dh="Lead" data-pv="ಮುನ್ನಡೆ">Lead</td><td><strong>68</strong></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <button class="pager pager--next" id="btn-next" aria-label="Next page">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</main>
+
+<!-- =================================================================
+     FLOATING BOTTOM BAR  (city · page · date)
+================================================================== -->
+<div class="dock">
+  <label class="dock__pill">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 21V7l7-3 7 3v14M9 21v-4h4v4M8 9h.01M12 9h.01M16 9h.01M8 13h.01M16 13h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <select id="sel-city" aria-label="Edition city">
+      <option data-dh="Bengaluru City" data-pv="ಬೆಂಗಳೂರು ನಗರ">Bengaluru City</option>
+      <option data-dh="Mysuru" data-pv="ಮೈಸೂರು">Mysuru</option>
+      <option data-dh="Hubballi" data-pv="ಹುಬ್ಬಳ್ಳಿ">Hubballi</option>
+      <option data-dh="Mangaluru" data-pv="ಮಂಗಳೂರು">Mangaluru</option>
+    </select>
+    <svg class="dock__chev" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </label>
+
+  <label class="dock__pill dock__pill--page">
+    <select id="sel-page" aria-label="Go to page"></select>
+    <svg class="dock__chev" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </label>
+
+  <button class="dock__pill dock__pill--date" id="dock-date">
+    <span id="dock-date-text">14 Dec</span>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="3" x2="8" y2="6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="16" y1="3" x2="16" y2="6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- device / mobile-app button (shown here on phones, where the header hides it) -->
+  <button class="dock__pill dock__pill--icon" id="dock-device" title="Mobile app" aria-label="Mobile app">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<!-- =================================================================
+     PREMIUM ARTICLES SCREEN  (opens from the gold Nandi button)
+================================================================== -->
+<section class="premium" id="premium-screen" hidden>
+  <header class="premium__bar">
+    <button class="premium__back" id="premium-back" data-dh="← Back to e-Paper" data-pv="← ಇ-ಪೇಪರ್‌ಗೆ ಹಿಂತಿರುಗಿ">← Back to e-Paper</button>
+    <span class="premium__title">
+      <img class="premium__nandi" src="assets/nandi.svg" alt="" />
+      <span data-dh="Premium" data-pv="ಪ್ರೀಮಿಯಂ">Premium</span>
+    </span>
+    <span class="premium__spacer"></span>
+  </header>
+
+  <div class="premium__scroll">
+    <div class="premium__list">
+
+      <a class="pcard pcard--feature">
+        <div class="pcard__img" style="background:linear-gradient(135deg,#8a9aa6,#3f4e58)"></div>
+        <div class="pcard__body">
+          <span class="pcard__tag" data-dh="Tamil Nadu" data-pv="ತಮಿಳುನಾಡು">Tamil Nadu</span>
+          <h3 class="pcard__hl"><span class="nandi-badge"><img src="assets/nandi.svg" alt=""></span><span data-dh="Veerappan is long gone, but trauma of the manhunt lingers" data-pv="ವೀರಪ್ಪನ್ ಹೋಗಿ ವರ್ಷಗಳೇ ಕಳೆದಿವೆ, ಆದರೆ ಕಾರ್ಯಾಚರಣೆಯ ನೋವು ಇನ್ನೂ ಉಳಿದಿದೆ">Veerappan is long gone, but trauma of the manhunt lingers</span></h3>
+          <div class="pcard__meta" data-dh="⏱ 5 hours ago · 6 min read" data-pv="⏱ 5 ಗಂಟೆ ಹಿಂದೆ · 6 ನಿಮಿ ಓದು">⏱ 5 hours ago · 6 min read</div>
+        </div>
+      </a>
+
+      <a class="pcard">
+        <div class="pcard__img" style="background:linear-gradient(135deg,#b08a86,#6d4a47)"></div>
+        <div class="pcard__body">
+          <span class="pcard__tag" data-dh="Uttar Pradesh" data-pv="ಉತ್ತರ ಪ್ರದೇಶ">Uttar Pradesh</span>
+          <h3 class="pcard__hl"><span class="nandi-badge"><img src="assets/nandi.svg" alt=""></span><span data-dh="BSP vote share may prove decisive as Mayawati eyes UP rebound" data-pv="ಮಾಯಾವತಿ ಯುಪಿ ಮರುಹುಟ್ಟು: ಬಿಎಸ್‌ಪಿ ಮತ ಪಾಲು ನಿರ್ಣಾಯಕ">BSP vote share may prove decisive as Mayawati eyes UP rebound</span></h3>
+          <div class="pcard__meta" data-dh="⏱ 6 hours ago · 3 min read" data-pv="⏱ 6 ಗಂಟೆ ಹಿಂದೆ · 3 ನಿಮಿ ಓದು">⏱ 6 hours ago · 3 min read</div>
+        </div>
+      </a>
+
+      <a class="pcard">
+        <div class="pcard__img" style="background:linear-gradient(135deg,#8f9f88,#4f5f49)"></div>
+        <div class="pcard__body">
+          <span class="pcard__tag" data-dh="Opinion" data-pv="ಅಭಿಮತ">Opinion</span>
+          <h3 class="pcard__hl"><span class="nandi-badge"><img src="assets/nandi.svg" alt=""></span><span data-dh="The curious case of Naravane's 'Four Stars of Destiny'" data-pv="ನರವಣೆಯವರ 'ಫೋರ್ ಸ್ಟಾರ್ಸ್ ಆಫ್ ಡೆಸ್ಟಿನಿ' ಕುತೂಹಲ">The curious case of Naravane's 'Four Stars of Destiny'</span></h3>
+          <div class="pcard__meta" data-dh="⏱ 11 hours ago · 4 min read" data-pv="⏱ 11 ಗಂಟೆ ಹಿಂದೆ · 4 ನಿಮಿ ಓದು">⏱ 11 hours ago · 4 min read</div>
+        </div>
+      </a>
+
+      <a class="pcard">
+        <div class="pcard__img" style="background:linear-gradient(135deg,#7fa6a0,#3f615b)"></div>
+        <div class="pcard__body">
+          <span class="pcard__tag" data-dh="Karnataka" data-pv="ಕರ್ನಾಟಕ">Karnataka</span>
+          <h3 class="pcard__hl"><span class="nandi-badge"><img src="assets/nandi.svg" alt=""></span><span data-dh="How Bengaluru's dying lakes are being brought back to life" data-pv="ಬೆಂಗಳೂರಿನ ಸಾಯುತ್ತಿದ್ದ ಕೆರೆಗಳಿಗೆ ಮರುಜೀವ ನೀಡಿದ್ದು ಹೇಗೆ">How Bengaluru's dying lakes are being brought back to life</span></h3>
+          <div class="pcard__meta" data-dh="⏱ 9 hours ago · 7 min read" data-pv="⏱ 9 ಗಂಟೆ ಹಿಂದೆ · 7 ನಿಮಿ ಓದು">⏱ 9 hours ago · 7 min read</div>
+        </div>
+      </a>
+
+      <a class="pcard">
+        <div class="pcard__img" style="background:linear-gradient(135deg,#a79a7f,#5f5540)"></div>
+        <div class="pcard__body">
+          <span class="pcard__tag" data-dh="Business" data-pv="ವಾಣಿಜ್ಯ">Business</span>
+          <h3 class="pcard__hl"><span class="nandi-badge"><img src="assets/nandi.svg" alt=""></span><span data-dh="Inside the startup hiring boom before the festival quarter" data-pv="ಹಬ್ಬದ ಋತುವಿನ ಮುನ್ನ ಸ್ಟಾರ್ಟಪ್ ನೇಮಕಾತಿ ಬೂಮ್‌ನ ಒಳನೋಟ">Inside the startup hiring boom before the festival quarter</span></h3>
+          <div class="pcard__meta" data-dh="⏱ 14 hours ago · 5 min read" data-pv="⏱ 14 ಗಂಟೆ ಹಿಂದೆ · 5 ನಿಮಿ ಓದು">⏱ 14 hours ago · 5 min read</div>
+        </div>
+      </a>
+
+      <a class="pcard">
+        <div class="pcard__img" style="background:linear-gradient(135deg,#88a082,#4a6344)"></div>
+        <div class="pcard__body">
+          <span class="pcard__tag" data-dh="Sport" data-pv="ಕ್ರೀಡೆ">Sport</span>
+          <h3 class="pcard__hl"><span class="nandi-badge"><img src="assets/nandi.svg" alt=""></span><span data-dh="Ranji revival: the openers rewriting the State's season" data-pv="ರಣಜಿ ಪುನರುತ್ಥಾನ: ರಾಜ್ಯದ ಋತುವನ್ನೇ ಬದಲಿಸಿದ ಆರಂಭಕಾರರು">Ranji revival: the openers rewriting the State's season</span></h3>
+          <div class="pcard__meta" data-dh="⏱ 18 hours ago · 4 min read" data-pv="⏱ 18 ಗಂಟೆ ಹಿಂದೆ · 4 ನಿಮಿ ಓದು">⏱ 18 hours ago · 4 min read</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     FLOATING EDITION SWITCH
+================================================================== -->
+<div class="edsw-fab">
+  <div class="edsw-fab__group" role="tablist" aria-label="Switch edition">
+    <span class="edsw-fab__label">Edition</span>
+    <div class="edsw">
+      <button class="edsw__btn is-active" data-edition="dh" role="tab">DH</button>
+      <button class="edsw__btn" data-edition="pv" role="tab">ಪ್ರಜಾವಾಣಿ</button>
+    </div>
+  </div>
+  <div class="edsw-fab__group" role="tablist" aria-label="Switch view">
+    <span class="edsw-fab__label">View</span>
+    <div class="edsw viewsw">
+      <button class="edsw__btn viewsw__btn is-active" data-view="guest" role="tab">Non-subscriber</button>
+      <button class="edsw__btn viewsw__btn" data-view="sub" role="tab">Subscriber</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================================================================
+     SUBSCRIBER-ONLY PAYWALL  (shown when a guest opens the next page)
+================================================================== -->
+<div class="paywall" id="paywall" hidden>
+  <div class="paywall__backdrop" data-pw-close></div>
+  <div class="paywall__card" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+    <button class="paywall__close" data-pw-close aria-label="Close">&times;</button>
+
+    <div class="paywall__icon">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="5" y="11" width="14" height="9.5" rx="2.4"/>
+        <path d="M8 11V7.8a4 4 0 0 1 8 0V11"/>
+        <circle cx="12" cy="15.3" r="1.3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
+    <h2 class="paywall__title" id="pw-title"
+        data-dh="Subscriber-Only Feature" data-pv="ಚಂದಾದಾರರಿಗೆ ಮಾತ್ರ ಇರುವ ವೈಶಿಷ್ಟ್ಯ">Subscriber-Only Feature</h2>
+    <p class="paywall__sub"
+       data-dh="Subscribe to unlock premium features and complete access"
+       data-pv="ಪ್ರೀಮಿಯಂ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಪಡೆಯಲು ಮತ್ತು ಪೂರ್ಣ ಬಳಕೆಗಾಗಿ ಚಂದಾದಾರರಾಗಿರಿ">Subscribe to unlock premium features and complete access</p>
+
+    <p class="paywall__login">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h10"/><path d="M11 9l3 3-3 3"/><path d="M14 5h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-4"/>
+      </svg>
+      <span data-dh="Already a subscriber?" data-pv="ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ?">Already a subscriber?</span>
+      <a href="#" class="paywall__link" id="pw-login" data-dh="Log in here" data-pv="ಇಲ್ಲಿ ಲಾಗಿನ್ ಆಗಿ">Log in here</a>
+    </p>
+
+    <ul class="paywall__feats">
+      <li class="feat">
+        <span class="feat__ic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10"/><path d="M9.5 2.5h5"/><path d="M12 2.5v2"/>
+          </svg>
+        </span>
+        <div class="feat__txt">
+          <b data-dh="Early Access" data-pv="ಮುಂಚಿತ ಪ್ರವೇಶ">Early Access</b>
+          <span data-dh="Access ePaper daily from 6:30 AM morning" data-pv="ಇ-ಪೇಪರನ್ನು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ 6.30ರಿಂದ ಓದಿರಿ">Access ePaper daily from 6:30 AM morning</span>
+        </div>
+      </li>
+      <li class="feat">
+        <span class="feat__ic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/>
+          </svg>
+        </span>
+        <div class="feat__txt">
+          <b data-dh="All Editions" data-pv="ಎಲ್ಲ ಆವೃತ್ತಿಗಳು">All Editions</b>
+          <span data-dh="Access to all editions with select plans" data-pv="ಆಯ್ದ ಯೋಜನೆಗಳೊಂದಿಗೆ ಎಲ್ಲ ಆವೃತ್ತಿಗಳನ್ನು ನೋಡಿ">Access to all editions with select plans</span>
+        </div>
+      </li>
+      <li class="feat">
+        <span class="feat__ic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14v3.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V14"/><path d="M12 4v9"/><path d="M8.5 9.5 12 13l3.5-3.5"/>
+          </svg>
+        </span>
+        <div class="feat__txt">
+          <b data-dh="Archives" data-pv="ಹಿಂದಿನವು">Archives</b>
+          <span data-dh="Access archives from 2020 with select plans" data-pv="ಆಯ್ದ ಯೋಜನೆಗಳೊಂದಿಗೆ 2020ರ ಹಿಂದಿನ ಸಂಚಿಕೆಗಳನ್ನು ನೋಡಿ">Access archives from 2020 with select plans</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="paywall__actions">
+      <button class="pw-btn pw-btn--primary" id="pw-plans"
+              data-dh="View Subscription Plans" data-pv="ಚಂದಾ ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ">View Subscription Plans</button>
+      <button class="pw-btn pw-btn--ghost" id="pw-later" data-pw-close
+              data-dh="Maybe Later" data-pv="ಬಹುಶಃ ನಂತರ">Maybe Later</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================================================================
+     LOGIN PROMPT  (shown when a guest taps an article on the cover)
+================================================================== -->
+<div class="paywall" id="loginwall" hidden>
+  <div class="paywall__backdrop" data-lw-close></div>
+  <div class="paywall__card" role="dialog" aria-modal="true" aria-labelledby="lw-title">
+    <button class="paywall__close" data-lw-close aria-label="Close">&times;</button>
+
+    <div class="paywall__icon">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8.3" r="3.7"/>
+        <path d="M5.3 20c.7-3.9 3.3-5.9 6.7-5.9s6 2 6.7 5.9"/>
+      </svg>
+    </div>
+
+    <h2 class="paywall__title" id="lw-title"
+        data-dh="Log in to continue reading" data-pv="ಓದುವುದನ್ನು ಮುಂದುವರಿಸಲು ಲಾಗಿನ್ ಆಗಿ">Log in to continue reading</h2>
+    <p class="paywall__sub"
+       data-dh="Sign in to your account to open this article and more"
+       data-pv="ಈ ಲೇಖನ ಮತ್ತು ಇನ್ನಷ್ಟು ತೆರೆಯಲು ನಿಮ್ಮ ಖಾತೆಗೆ ಸೈನ್ ಇನ್ ಆಗಿ">Sign in to your account to open this article and more</p>
+
+    <p class="paywall__login">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9.5" cy="8" r="3.2"/><path d="M4 19c.5-3.3 2.8-4.9 5.5-4.9"/><path d="M17.5 10.5v5M15 13h5"/>
+      </svg>
+      <span data-dh="New here?" data-pv="ಹೊಸಬರೇ?">New here?</span>
+      <a href="#" class="paywall__link" id="lw-subscribe" data-dh="Subscribe" data-pv="ಚಂದಾದಾರರಾಗಿ">Subscribe</a>
+    </p>
+
+    <ul class="paywall__feats">
+      <li class="feat">
+        <span class="feat__ic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10"/><path d="M9.5 2.5h5"/><path d="M12 2.5v2"/>
+          </svg>
+        </span>
+        <div class="feat__txt">
+          <b data-dh="Early Access" data-pv="ಮುಂಚಿತ ಪ್ರವೇಶ">Early Access</b>
+          <span data-dh="Access ePaper daily from 6:30 AM morning" data-pv="ಇ-ಪೇಪರನ್ನು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ 6.30ರಿಂದ ಓದಿರಿ">Access ePaper daily from 6:30 AM morning</span>
+        </div>
+      </li>
+      <li class="feat">
+        <span class="feat__ic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/>
+          </svg>
+        </span>
+        <div class="feat__txt">
+          <b data-dh="All Editions" data-pv="ಎಲ್ಲ ಆವೃತ್ತಿಗಳು">All Editions</b>
+          <span data-dh="Access to all editions with select plans" data-pv="ಆಯ್ದ ಯೋಜನೆಗಳೊಂದಿಗೆ ಎಲ್ಲ ಆವೃತ್ತಿಗಳನ್ನು ನೋಡಿ">Access to all editions with select plans</span>
+        </div>
+      </li>
+      <li class="feat">
+        <span class="feat__ic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14v3.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V14"/><path d="M12 4v9"/><path d="M8.5 9.5 12 13l3.5-3.5"/>
+          </svg>
+        </span>
+        <div class="feat__txt">
+          <b data-dh="Archives" data-pv="ಹಿಂದಿನವು">Archives</b>
+          <span data-dh="Access archives from 2020 with select plans" data-pv="ಆಯ್ದ ಯೋಜನೆಗಳೊಂದಿಗೆ 2020ರ ಹಿಂದಿನ ಸಂಚಿಕೆಗಳನ್ನು ನೋಡಿ">Access archives from 2020 with select plans</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="paywall__actions">
+      <button class="pw-btn pw-btn--primary" id="lw-login"
+              data-dh="Log in" data-pv="ಲಾಗಿನ್ ಆಗಿ">Log in</button>
+      <button class="pw-btn pw-btn--ghost" id="lw-later" data-lw-close
+              data-dh="Maybe Later" data-pv="ಬಹುಶಃ ನಂತರ">Maybe Later</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="js/app.js?v=28"></script>
+</body>
+</html>
