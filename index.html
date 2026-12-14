@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Roboto+Slab:wght@300;400;500;700&family=Noto+Serif+Kannada:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=36" />
+  <link rel="stylesheet" href="css/style.css?v=38" />
 </head>
 <body data-edition="dh">
 
@@ -441,7 +441,7 @@
   <div class="paywall__backdrop" data-lw-close></div>
   <div class="paywall__card lw" role="dialog" aria-modal="true" aria-labelledby="lw-title">
 
-    <!-- mini front-page illustration -->
+    <!-- mini front-page illustration with FREE chip -->
     <div class="lw__art" aria-hidden="true">
       <div class="lw__page">
         <span class="lw__mast"></span>
@@ -451,30 +451,14 @@
         <span class="lw__hl lw__hl--a"></span>
         <span class="lw__hl lw__hl--b"></span>
       </div>
-      <span class="lw__badge">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-      </span>
+      <span class="lw__free" data-dh="FREE" data-pv="ಉಚಿತ">FREE</span>
     </div>
 
     <h2 class="paywall__title" id="lw-title"
         data-dh="Read today’s front page" data-pv="ಇಂದಿನ ಮುಖಪುಟ ಓದಿ">Read today’s front page</h2>
     <p class="paywall__sub"
-       data-dh="Log in to open every article on the cover page – free with your account."
-       data-pv="ಮುಖಪುಟದ ಎಲ್ಲ ಲೇಖನಗಳನ್ನು ತೆರೆಯಲು ಲಾಗಿನ್ ಆಗಿ – ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಉಚಿತ.">Log in to open every article on the cover page – free with your account.</p>
-
-    <div class="lw__benefit">
-      <span class="lw__benefit-ic">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>
-        </svg>
-      </span>
-      <div class="lw__benefit-txt">
-        <b data-dh="Cover page articles" data-pv="ಮುಖಪುಟದ ಲೇಖನಗಳು">Cover page articles</b>
-        <span data-dh="Tap any story on the front page to read it in full"
-              data-pv="ಮುಖಪುಟದ ಯಾವುದೇ ಸುದ್ದಿಯನ್ನು ಸ್ಪರ್ಶಿಸಿ ಪೂರ್ಣವಾಗಿ ಓದಿ">Tap any story on the front page to read it in full</span>
-      </div>
-      <span class="lw__free" data-dh="FREE" data-pv="ಉಚಿತ">FREE</span>
-    </div>
+       data-dh="Log in to read every article on the front page – free with your account."
+       data-pv="ಮುಖಪುಟದ ಎಲ್ಲ ಲೇಖನಗಳನ್ನು ಓದಲು ಲಾಗಿನ್ ಆಗಿ – ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಉಚಿತ.">Log in to read every article on the front page – free with your account.</p>
 
     <div class="paywall__actions">
       <button class="pw-btn pw-btn--primary" id="lw-login"
@@ -485,16 +469,12 @@
 
     <div class="lw__or"><span data-dh="or" data-pv="ಅಥವಾ">or</span></div>
 
-    <div class="lw__upsell">
-      <span class="lw__upsell-ic" aria-hidden="true">
-        <img src="assets/nandi.svg" alt="" />
-      </span>
-      <div class="lw__upsell-txt">
-        <b data-dh="Get the full e-Paper" data-pv="ಪೂರ್ಣ ಇ-ಪೇಪರ್ ಪಡೆಯಿರಿ">Get the full e-Paper</b>
-        <span data-dh="All pages, editions &amp; archives"
-              data-pv="ಎಲ್ಲ ಪುಟಗಳು, ಆವೃತ್ತಿಗಳು ಮತ್ತು ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು">All pages, editions &amp; archives</span>
-      </div>
-      <button class="pw-btn lw__sub-btn" id="lw-subscribe" data-dh="Subscribe" data-pv="ಚಂದಾದಾರರಾಗಿ">Subscribe</button>
+    <div class="lw__sub">
+      <span class="lw__sub-txt" data-dh="Want the full e-Paper?" data-pv="ಪೂರ್ಣ ಇ-ಪೇಪರ್ ಬೇಕೇ?">Want the full e-Paper?</span>
+      <button class="subscribe subscribe--premium subscribe--cta lw__sub-btn" id="lw-subscribe">
+        <img class="subscribe__nandi" src="assets/nandi.svg" alt="" />
+        <span data-dh="Subscribe" data-pv="ಚಂದಾದಾರರಾಗಿ">Subscribe</span>
+      </button>
     </div>
   </div>
 </div>
