@@ -66,6 +66,9 @@ body {
 .pv-logo { font-family: var(--kannada); font-weight: 700; font-size: 1.5rem; color: var(--pv-red); }
 
 .appbar__right { display: flex; align-items: center; gap: 12px; }
+/* even out the visual gap: the solid Subscribe button has no tap-padding like the
+   icons do, so nudge the first icon by one icon's padding to match the spacing */
+#btn-device { margin-left: 6px; }
 
 /* floating edition + view switches */
 .edsw-fab {
@@ -498,6 +501,14 @@ body[data-edition="pv"] .paywall__login { font-family: var(--kannada); }
 .paywall__login svg { color: var(--pw); flex: 0 0 auto; }
 .paywall__link { color: var(--pw); font-weight: 800; text-decoration: none; }
 .paywall__link:hover { text-decoration: underline; }
+/* login popup: make the "Subscribe" link a small gold pill so it stands out */
+#lw-subscribe {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: linear-gradient(180deg, #ffd761 0%, #f9c840 100%);
+  color: #000; border: 1px solid #d29a10; border-radius: 6px;
+  padding: 3px 12px; font-weight: 800; text-decoration: none;
+}
+#lw-subscribe:hover { background: linear-gradient(180deg, #f9c840 0%, #ffd761 100%); text-decoration: none; }
 
 .paywall__feats { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
 .feat {
@@ -561,15 +572,14 @@ body[data-edition="pv"] .pw-btn { font-family: var(--kannada); white-space: norm
   .dh-logo b { font-size: 1.2rem; }
   .appbar__eyebrow { font-size: .66rem; }
   .pv-logo { font-size: 1.15rem; }
-  .appbar__right { gap: 6px; }
+  .appbar__right { gap: 4px; }
+  #btn-device { margin-left: 3px; }
   .subscribe { padding: 7px 14px; font-size: .8rem; }
   .subscribe .lbl-full { display: none; }    /* phone: short label */
   .subscribe .lbl-short { display: inline; }
-  .subscribe--premium { padding: 0 10px; min-height: 32px; font-size: 12.5px; } /* phone */
-  .appbar__logo-img { height: 36px; }        /* smaller logo on phones to fit the Kannada button */
-  #btn-device { display: none; }             /* free header space on phones (moved to the dock) */
-  .dock__pill--icon { display: inline-flex; }
-  .iconbtn { padding: 4px; }
+  .subscribe--premium { padding: 0 9px; min-height: 32px; font-size: 12.5px; } /* phone */
+  .appbar__logo-img { height: 26px; }        /* smaller logo on phones so the Nandi + device icon both fit */
+  .iconbtn { padding: 3px; }
   .premium__list { grid-template-columns: 1fr; padding: 16px; }
   .pcard--feature { grid-column: auto; grid-template-columns: 1fr; }
   .pcard--feature .pcard__img { min-height: 180px; }
@@ -585,8 +595,7 @@ body[data-edition="pv"] .pw-btn { font-family: var(--kannada); white-space: norm
   .edsw-fab .edsw__btn { padding: 4px 9px; font-size: .74rem; }
   .dock { bottom: 0; padding: 8px 8px; gap: 8px; justify-content: center; }  /* grouped, even spacing at any width */
   .dock__pill { padding: 6px 8px; font-size: .72rem; gap: 4px; }
-  .dock__pill select { max-width: 58px; }
-  .dock__pill--icon { padding: 6px 9px; }
+  .dock__pill select { max-width: 72px; }
   .dock__pill--page { position: static; transform: none; }
 }
 @media (max-width: 480px) {
