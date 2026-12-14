@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Roboto+Slab:wght@300;400;500;700&family=Noto+Serif+Kannada:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=33" />
+  <link rel="stylesheet" href="css/style.css?v=36" />
 </head>
 <body data-edition="dh">
 
@@ -366,7 +366,6 @@
 <div class="paywall" id="paywall" hidden>
   <div class="paywall__backdrop" data-pw-close></div>
   <div class="paywall__card" role="dialog" aria-modal="true" aria-labelledby="pw-title">
-    <button class="paywall__close" data-pw-close aria-label="Close">&times;</button>
 
     <div class="paywall__icon">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -440,71 +439,62 @@
 ================================================================== -->
 <div class="paywall" id="loginwall" hidden>
   <div class="paywall__backdrop" data-lw-close></div>
-  <div class="paywall__card" role="dialog" aria-modal="true" aria-labelledby="lw-title">
-    <button class="paywall__close" data-lw-close aria-label="Close">&times;</button>
+  <div class="paywall__card lw" role="dialog" aria-modal="true" aria-labelledby="lw-title">
 
-    <div class="paywall__icon">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="8.3" r="3.7"/>
-        <path d="M5.3 20c.7-3.9 3.3-5.9 6.7-5.9s6 2 6.7 5.9"/>
-      </svg>
+    <!-- mini front-page illustration -->
+    <div class="lw__art" aria-hidden="true">
+      <div class="lw__page">
+        <span class="lw__mast"></span>
+        <span class="lw__rule"></span>
+        <span class="lw__lead"></span>
+        <span class="lw__cols"><i></i><i></i></span>
+        <span class="lw__hl lw__hl--a"></span>
+        <span class="lw__hl lw__hl--b"></span>
+      </div>
+      <span class="lw__badge">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </span>
     </div>
 
     <h2 class="paywall__title" id="lw-title"
-        data-dh="Log in to continue reading" data-pv="ಓದುವುದನ್ನು ಮುಂದುವರಿಸಲು ಲಾಗಿನ್ ಆಗಿ">Log in to continue reading</h2>
+        data-dh="Read today’s front page" data-pv="ಇಂದಿನ ಮುಖಪುಟ ಓದಿ">Read today’s front page</h2>
     <p class="paywall__sub"
-       data-dh="Sign in to your account to open this article and more"
-       data-pv="ಈ ಲೇಖನ ಮತ್ತು ಇನ್ನಷ್ಟು ತೆರೆಯಲು ನಿಮ್ಮ ಖಾತೆಗೆ ಸೈನ್ ಇನ್ ಆಗಿ">Sign in to your account to open this article and more</p>
+       data-dh="Log in to open every article on the cover page – free with your account."
+       data-pv="ಮುಖಪುಟದ ಎಲ್ಲ ಲೇಖನಗಳನ್ನು ತೆರೆಯಲು ಲಾಗಿನ್ ಆಗಿ – ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಉಚಿತ.">Log in to open every article on the cover page – free with your account.</p>
 
-    <p class="paywall__login">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9.5" cy="8" r="3.2"/><path d="M4 19c.5-3.3 2.8-4.9 5.5-4.9"/><path d="M17.5 10.5v5M15 13h5"/>
-      </svg>
-      <span data-dh="New here?" data-pv="ಹೊಸಬರೇ?">New here?</span>
-      <a href="#" class="paywall__link" id="lw-subscribe" data-dh="Subscribe" data-pv="ಚಂದಾದಾರರಾಗಿ">Subscribe</a>
-    </p>
-
-    <ul class="paywall__feats">
-      <li class="feat">
-        <span class="feat__ic">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10"/><path d="M9.5 2.5h5"/><path d="M12 2.5v2"/>
-          </svg>
-        </span>
-        <div class="feat__txt">
-          <b data-dh="Early Access" data-pv="ಮುಂಚಿತ ಪ್ರವೇಶ">Early Access</b>
-          <span data-dh="Access ePaper daily from 6:30 AM morning" data-pv="ಇ-ಪೇಪರನ್ನು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ 6.30ರಿಂದ ಓದಿರಿ">Access ePaper daily from 6:30 AM morning</span>
-        </div>
-      </li>
-      <li class="feat">
-        <span class="feat__ic">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/>
-          </svg>
-        </span>
-        <div class="feat__txt">
-          <b data-dh="All Editions" data-pv="ಎಲ್ಲ ಆವೃತ್ತಿಗಳು">All Editions</b>
-          <span data-dh="Access to all editions with select plans" data-pv="ಆಯ್ದ ಯೋಜನೆಗಳೊಂದಿಗೆ ಎಲ್ಲ ಆವೃತ್ತಿಗಳನ್ನು ನೋಡಿ">Access to all editions with select plans</span>
-        </div>
-      </li>
-      <li class="feat">
-        <span class="feat__ic">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 14v3.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V14"/><path d="M12 4v9"/><path d="M8.5 9.5 12 13l3.5-3.5"/>
-          </svg>
-        </span>
-        <div class="feat__txt">
-          <b data-dh="Archives" data-pv="ಹಿಂದಿನವು">Archives</b>
-          <span data-dh="Access archives from 2020 with select plans" data-pv="ಆಯ್ದ ಯೋಜನೆಗಳೊಂದಿಗೆ 2020ರ ಹಿಂದಿನ ಸಂಚಿಕೆಗಳನ್ನು ನೋಡಿ">Access archives from 2020 with select plans</span>
-        </div>
-      </li>
-    </ul>
+    <div class="lw__benefit">
+      <span class="lw__benefit-ic">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>
+        </svg>
+      </span>
+      <div class="lw__benefit-txt">
+        <b data-dh="Cover page articles" data-pv="ಮುಖಪುಟದ ಲೇಖನಗಳು">Cover page articles</b>
+        <span data-dh="Tap any story on the front page to read it in full"
+              data-pv="ಮುಖಪುಟದ ಯಾವುದೇ ಸುದ್ದಿಯನ್ನು ಸ್ಪರ್ಶಿಸಿ ಪೂರ್ಣವಾಗಿ ಓದಿ">Tap any story on the front page to read it in full</span>
+      </div>
+      <span class="lw__free" data-dh="FREE" data-pv="ಉಚಿತ">FREE</span>
+    </div>
 
     <div class="paywall__actions">
       <button class="pw-btn pw-btn--primary" id="lw-login"
-              data-dh="Log in" data-pv="ಲಾಗಿನ್ ಆಗಿ">Log in</button>
+              data-dh="Log in to read" data-pv="ಓದಲು ಲಾಗಿನ್ ಆಗಿ">Log in to read</button>
       <button class="pw-btn pw-btn--ghost" id="lw-later" data-lw-close
               data-dh="Maybe Later" data-pv="ಬಹುಶಃ ನಂತರ">Maybe Later</button>
+    </div>
+
+    <div class="lw__or"><span data-dh="or" data-pv="ಅಥವಾ">or</span></div>
+
+    <div class="lw__upsell">
+      <span class="lw__upsell-ic" aria-hidden="true">
+        <img src="assets/nandi.svg" alt="" />
+      </span>
+      <div class="lw__upsell-txt">
+        <b data-dh="Get the full e-Paper" data-pv="ಪೂರ್ಣ ಇ-ಪೇಪರ್ ಪಡೆಯಿರಿ">Get the full e-Paper</b>
+        <span data-dh="All pages, editions &amp; archives"
+              data-pv="ಎಲ್ಲ ಪುಟಗಳು, ಆವೃತ್ತಿಗಳು ಮತ್ತು ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು">All pages, editions &amp; archives</span>
+      </div>
+      <button class="pw-btn lw__sub-btn" id="lw-subscribe" data-dh="Subscribe" data-pv="ಚಂದಾದಾರರಾಗಿ">Subscribe</button>
     </div>
   </div>
 </div>
