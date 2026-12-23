@@ -494,6 +494,29 @@ body[data-edition="pv"] .paywall__login { font-family: var(--kannada); }
 .paywall__login svg { color: var(--pw); flex: 0 0 auto; }
 .paywall__link { color: var(--pw); font-weight: 800; text-decoration: none; }
 .paywall__link:hover { text-decoration: underline; }
+/* LIVE-MATCH LAYOUT for the subscriber-only popup (#paywall) - measured on the live e-papers */
+#paywall .paywall__backdrop { background: rgba(0,0,0,.5); backdrop-filter: none; }
+#paywall .paywall__card { width: min(416px, 90vw); max-width: 416px; padding: 16px 12px; border-radius: 8px; }
+#paywall .paywall__icon { width: 48px; height: 48px; margin: 0 auto 16px; }
+#paywall .paywall__icon svg { width: 20px; height: 20px; }
+#paywall .paywall__title { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0 0 8px; letter-spacing: 0; }
+#paywall .paywall__sub { font-size: 14px; line-height: 20px; margin: 0 auto 16px; max-width: 320px; }
+body[data-edition="pv"] #paywall .paywall__sub { max-width: 368px; }
+#paywall .paywall__login { gap: 4px; flex-wrap: nowrap; font-size: 16px; line-height: 24px; font-weight: 500; color: #213547; margin: 0 0 24px; padding: 2px 0; border-bottom: 0; }
+#paywall .paywall__login svg { width: 20px; height: 20px; color: #213547; }
+#paywall .paywall__link { font-weight: 700; }
+#paywall .paywall__feats { gap: 8px; margin: 0 0 16px; }
+#paywall .feat { gap: 8px; align-items: flex-start; padding: 8px; border-radius: 8px; min-height: 0; }
+#paywall .feat__ic { flex: 0 0 24px; }
+#paywall .feat__ic svg { width: 24px; height: 24px; }
+#paywall .feat__txt { gap: 0; }
+#paywall .feat__txt b { font-size: 16px; line-height: 24px; }
+#paywall .feat__txt span { font-size: 14px; line-height: 20px; }
+#paywall .pw-btn { height: 48px; padding: 0 12px; }
+@media (max-width: 640px) {
+  #paywall .paywall__actions { flex-direction: column; align-items: center; gap: 12px; padding: 0 16px; }
+  #paywall .pw-btn { width: 90%; }
+}
 /* ---------- LOGIN POPUP (free front-page articles) ---------- */
 .paywall__card.lw { width: 380px; padding: 22px 22px 18px; }
 .lw__art { position: relative; width: 62px; height: 72px; margin: 0 auto 12px; }
@@ -645,3 +668,48 @@ body[data-edition="pv"] .pw-btn { font-family: var(--kannada); white-space: norm
 }
 :focus-visible { outline: 3px solid rgba(31,140,158,.5); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Popups: Roboto for all Latin text; Kannada falls back to Noto Sans Kannada (Roboto has no Kannada glyphs) */
+.paywall, .paywall *,
+body[data-edition="dh"] .paywall .paywall__title, body[data-edition="dh"] .paywall .paywall__sub,
+body[data-edition="pv"] .paywall, body[data-edition="pv"] .paywall * {
+  font-family: "Roboto", "Nirmala UI", "Noto Sans Kannada", system-ui, sans-serif;
+}
+
+/* Match live e-paper subscriber-only popup (measured on epaper.prajavani.net): 416px card, 8px radius, 16/12 padding */
+.paywall__card { width: 416px; border-radius: 8px; padding: 16px 12px; }
+.paywall__title { font-size: 1.5rem; font-weight: 600; }
+.feat { border-radius: 8px; padding: 8px 12px; min-height: 0; }
+.feat__txt b { font-size: 1rem; font-weight: 700; }
+.feat__txt span { font-size: .875rem; }
+.pw-btn { border-radius: 8px; padding: 12px; font-size: 1rem; font-weight: 500; }
+.paywall__actions { gap: 12px; }
+
+/* Live popup colour coding (measured on epaper.deccanherald.com / epaper.prajavani.net) */
+.paywall { --pw: #3C91C7; --pw-dark: #2f7bb0; --pw-soft: #E5F5F8; --pw-circle: #E5F5F8; --pw-feat: #0099B8; }
+body[data-edition="pv"] .paywall { --pw: #B82832; --pw-dark: #9c2029; --pw-soft: #FFEBE8; --pw-circle: #FFEBE8; --pw-feat: #B87200; }
+.feat { background: var(--pw-soft); }
+.feat__ic { color: var(--pw-feat); }
+.pw-btn--ghost { background: #F2F2F2; border: 0; color: #000; }
+.paywall__card { box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+.paywall__title { color: #000; }
+.feat__txt b { color: #000; }
+.paywall__sub, .feat__txt span { color: #666; }
+
+/* Login popup: live-popup styling only (colours, Roboto, 8px radius, 50% backdrop) - layout unchanged */
+#loginwall .paywall__backdrop { background: rgba(0,0,0,.5); backdrop-filter: none; }
+.lw .paywall__actions { gap: 10px; }
+
+/* Login popup: icon circle identical to the subscriber-only popup (replaces the FREE illustration) */
+#loginwall .paywall__icon { width: 48px; height: 48px; margin: 0 auto 16px; }
+#loginwall .paywall__icon svg { width: 20px; height: 20px; }
+
+/* Subscriber view: gold button label rolls  Premium -> Articles  (loop, 4s) */
+.subscribe--premium .roll { display: inline-block; height: 1.4em; line-height: 1.4em; overflow: hidden; text-align: center; vertical-align: middle; }
+.subscribe--premium .roll__track { display: flex; flex-direction: column; animation: premium-roll 4s infinite; will-change: transform; }
+.subscribe--premium .roll__track > span { display: block; white-space: nowrap; height: 1.4em; }
+@keyframes premium-roll {
+  0%, 38%   { transform: translateY(0);        animation-timing-function: cubic-bezier(.7,0,.3,1); }
+  50%, 88%  { transform: translateY(-33.3333%); animation-timing-function: cubic-bezier(.7,0,.3,1); }
+  100%      { transform: translateY(-66.6667%); }
+}

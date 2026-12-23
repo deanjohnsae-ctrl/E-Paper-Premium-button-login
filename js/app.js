@@ -110,7 +110,7 @@
     const btn = $("#btn-subscribe");
     const pv = state.edition === "pv";
     btn.classList.add("subscribe--premium");          // always the gold Nandi button
-    btn.classList.toggle("subscribe--cta", !state.authed);  // shine/3D only before subscription
+    btn.classList.add("subscribe--cta");              // same 3D style + shine in both guest and subscriber views
     let full, short;
     if (state.authed) {
       full  = pv ? "ಪ್ರೀಮಿಯಂ ಲೇಖನಗಳು" : "Premium Articles";
@@ -121,6 +121,18 @@
       short = pv ? "ಚಂದಾದಾರರಾಗಿ" : "Subscribe";
       btn.title = "Subscribe";
     }
+    if (state.authed) {
+      // subscriber view: label rolls  Premium -> Articles  in a loop
+      const w = pv ? ["ಪ್ರೀಮಿಯಂ", "ಲೇಖನಗಳು"] : ["Premium", "Articles"];
+      btn.setAttribute("aria-label", full);
+      btn.innerHTML =
+        '<img class="subscribe__nandi" src="assets/nandi.svg" alt="" />' +
+        '<span class="roll" aria-hidden="true"><span class="roll__track">' +
+        "<span>" + w[0] + "</span><span>" + w[1] + "</span><span>" + w[0] + "</span>" +
+        "</span></span>";
+      return;
+    }
+    btn.removeAttribute("aria-label");
     btn.innerHTML =
       '<img class="subscribe__nandi" src="assets/nandi.svg" alt="" />' +
       '<span class="lbl-full">' + full + "</span>" +
