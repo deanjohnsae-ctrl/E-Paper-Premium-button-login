@@ -51,7 +51,7 @@ body {
   background: #fff; border-bottom: 1px solid var(--line);
   padding: 10px 22px; gap: 16px;
 }
-.appbar__brand { display: flex; align-items: center; min-width: 0; }
+.appbar__brand { display: flex; align-items: center; min-width: 0; flex: 0 0 auto; }  /* never let the buttons shrink/cover the logo */
 /* real logo — SAME height on desktop and mobile */
 .appbar__logo-img { height: 46px; width: auto; display: block; flex: 0 0 auto; }
 .appbar__divider { width: 1px; height: 38px; background: var(--line); }
@@ -631,7 +631,8 @@ body[data-edition="pv"] .pw-btn { font-family: var(--kannada); white-space: norm
   .subscribe { padding: 7px 14px; font-size: .8rem; }
   .subscribe .lbl-full { display: none; }    /* phone: short label */
   .subscribe .lbl-short { display: inline; }
-  .subscribe--premium { padding: 0 9px; min-height: 32px; font-size: 12.5px; } /* phone */
+  .subscribe--premium { padding: 0 9px; min-height: 28px; font-size: 12.5px; } /* phone - 28px high like the live header */
+  #btn-menu svg { width: 20px; height: 20px; }  /* phone - 20px glyph like the live header */
   .appbar__logo-img { height: 26px; }        /* smaller logo on phones so the Nandi + device icon both fit */
   .iconbtn { padding: 3px; }
   .premium__list { grid-template-columns: 1fr; padding: 16px; }
@@ -651,6 +652,14 @@ body[data-edition="pv"] .pw-btn { font-family: var(--kannada); white-space: norm
   .dock__pill { padding: 6px 8px; font-size: .72rem; gap: 4px; }
   .dock__pill select { max-width: 72px; }
   .dock__pill--page { position: static; transform: none; }
+}
+/* very small phones (320-380px): tighten the header so the logo is never covered by the gold button */
+@media (max-width: 380px) {
+  .appbar { padding: 8px 8px; gap: 6px; }
+  .appbar__right { gap: 2px; }
+  #btn-device { margin-left: 2px; }
+  .subscribe--premium { padding: 0 7px; gap: 4px; font-size: 12px; }
+  .appbar__logo-img { height: 22px; }
 }
 @media (max-width: 480px) {
   .viewer__scroll { padding: 10px 28px 84px; }
